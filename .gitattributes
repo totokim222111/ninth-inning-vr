@@ -1,0 +1,10 @@
+# Preserve the exact bytes of the static release on all platforms.
+* -text
+*.glb binary
+*.mp3 binary
+*.mp4 binary
+*.ogg binary
+*.png binary
+*.ttf binary
+*.wav binary
+*.webp binary

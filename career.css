@@ -1,0 +1,812 @@
+.roles[hidden],.desk-link[hidden],.desk-tabs[hidden],.title-overlay[hidden]{display:none}
+.desk-link{display:flex;align-items:center;gap:12px;width:100%;padding:0 10px 0 0;text-align:left;overflow:hidden;background:#1b393a;border-color:#66847a}
+.desk-link img{width:73px;height:57px;object-fit:cover}.desk-link span{flex:1}.desk-link strong,.desk-link small{display:block}
+.desk-link small{margin-top:4px;color:#c5d9cb;font-size:.75rem}.desk-link i{font:26px Georgia;color:var(--gold)}
+
+/* AAA Title Overlay & Cinematic Opening */
+.title-overlay{position:fixed;inset:0;z-index:6;display:grid;align-items:end;padding:clamp(22px,5vw,56px);background:radial-gradient(circle at 72% 30%,rgba(255,194,83,.13),transparent 42%),linear-gradient(95deg,rgba(6,22,28,.90) 0%,rgba(8,27,33,.72) 52%,rgba(8,26,33,.28) 100%),linear-gradient(0deg,rgba(6,21,26,.94) 0%,transparent 52%)}
+body:has(#titleOverlay:not([hidden])) #clubhouse,body:has(#titleOverlay:not([hidden])) .mast{opacity:0;pointer-events:none}
+.in-game .title-overlay,.in-game #openingOpen{display:none!important}
+.title-panel{max-width:600px}
+.title-eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;color:var(--gold)}
+.title-eyebrow::before{content:"";width:22px;height:2px;background:var(--gold)}
+.title-logo{font:italic 800 clamp(56px,9vw,108px)/.82 'Barlow Condensed',Impact,sans-serif;margin:14px 0 16px;letter-spacing:-.03em;color:var(--paper);text-shadow:0 6px 26px rgba(0,0,0,.45)}
+.title-logo em{color:var(--gold);font:inherit}
+.title-lead{margin:0 0 14px;font-size:.98rem;line-height:1.62;color:#dce8e0;word-break:keep-all}
+.title-meta{margin:0 0 18px;padding:9px 12px;border-left:3px solid var(--gold);background:rgba(16,44,48,.82);font-size:.86rem;font-weight:700;color:#ffe0a3}
+.title-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.title-actions button{min-height:44px;padding:10px 18px}
+.title-actions .linkbutton{min-height:auto;padding:6px 4px;margin-left:4px}
+
+.opening-dialog{width:min(920px,calc(100vw - 24px));max-height:min(92dvh,780px);background:#0d2529;color:var(--paper);border:1px solid #88a89d88;border-top:3px solid var(--gold);overflow:auto}
+.opening-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #35544e}
+.opening-brand{font:italic 800 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.09em;color:var(--gold)}
+.opening-stage{padding:18px 20px}
+.opening-hero{position:relative;margin:0;border-radius:4px;overflow:hidden;min-height:clamp(320px,50vh,460px);display:grid;align-content:end;background:#091d22;isolation:isolate}
+.opening-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.opening-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#06191ef5 0%,#082026b8 46%,rgba(8,26,33,.14) 100%)}
+.opening-hero figcaption{padding:24px 24px 22px}
+.opening-hero small,.opening-rig-copy small{font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:var(--gold)}
+.opening-hero h3,.opening-rig-copy h3{margin:8px 0 10px;font-size:clamp(1.35rem,3vw,2rem);line-height:1.2}
+.opening-hero p,.opening-rig-copy p{margin:0;font-size:.94rem;line-height:1.62;color:#e3ece5;word-break:keep-all}
+.opening-quote,.opening-speech{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:rgba(12,35,40,.84);font-size:.9rem;line-height:1.58;color:#ffe7b8;word-break:keep-all}
+.opening-rig-scene{display:grid;grid-template-columns:minmax(220px,310px) 1fr;gap:22px;align-items:center;min-height:380px}
+.opening-rig-canvas-wrap{display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,rgba(148,197,189,.20),rgba(8,26,32,.92) 74%);border:1px solid #4d7068;border-radius:4px;overflow:hidden;min-height:360px}
+.opening-rig-canvas-wrap canvas{width:100%;max-width:300px;height:auto;display:block}
+.opening-heroine-pills{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 10px}
+.opening-heroine-pills button{padding:7px 12px;font-size:.83rem;border-color:#5b7d75;background:#143236}
+.opening-heroine-pills button[aria-pressed=true]{background:var(--accent,var(--gold));color:#0d2124;border-color:var(--accent,var(--gold))}
+.opening-heroine-role{display:block;font-size:.83rem;font-weight:700;margin-top:4px}
+.opening-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 16px;border-top:1px solid #35544e}
+.opening-dots{display:flex;gap:8px}.opening-dot{width:26px;height:6px;padding:0;border-radius:3px;border:0;background:#355650}.opening-dot[aria-pressed=true]{background:var(--gold)}
+.opening-nav{display:flex;gap:8px}
+
+/* Career Hub Dialog */
+#careerDialog{width:min(940px,calc(100vw - 24px));max-height:min(92dvh,900px);background:#102b2d;overscroll-behavior:contain;color:#f3f0df}
+.desk-head{display:flex;align-items:center;justify-content:space-between;padding:16px 23px 11px;gap:12px}
+.desk-head small,.desk-muted,.desk-fields label,.desk-week label,.desk-slots label,.investment small{color:#c1d3c6}
+.desk-head small{font-size:.78rem}.desk-head h2{margin:3px 0 0;font-size:1.42rem}
+.desk-tabs{display:flex;flex-wrap:wrap;position:sticky;top:0;z-index:2;gap:16px;padding:0 23px;border-bottom:1px solid #42615b;background:#102b2df7;backdrop-filter:blur(8px)}
+.desk-tabs button{position:relative;background:none;border:0;border-radius:0;padding:9px 0 10px;color:#c0d3c6;display:inline-flex;align-items:center;gap:6px}
+.desk-tabs button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+.tab-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:#10292e;font-size:.7rem;font-weight:800;line-height:1}
+.desk-body{padding:17px 23px 14px}.desk-body h3{font-size:1.05rem;margin:0 0 9px}
+.desk-hero{position:relative;isolation:isolate;display:grid;align-content:end;overflow:hidden;margin:0;min-height:clamp(176px,24vh,245px);background:#27403a;border-radius:3px}
+.desk-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2}
+.desk-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071c20ed 0%,#0921258c 37%,transparent 76%);z-index:-1}
+.desk-hero figcaption{padding:17px 20px}.desk-hero small{color:#ffdaa0;font-weight:bold;font-size:.82rem}
+.desk-body .desk-hero h3{font-size:clamp(1.25rem,3.6vw,2.1rem);line-height:1.17;margin:5px 0 3px}
+.desk-hero p,.desk-muted,.offer p,.journal-copy{line-height:1.55;word-break:keep-all}
+.desk-hero p{font-size:.86rem;margin:5px 0 0}.desk-muted,.offer p{font-size:.82rem;margin:8px 0}
+.desk-pair,.debut-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.debut-layout{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:stretch}.debut-layout .desk-hero{min-height:330px}
+.desk-fields{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.desk-fields label,.desk-week label,.desk-slots label{display:grid;gap:5px;font-size:.8rem;font-weight:bold}
+.desk-body select,.desk-body input{min-width:0;max-width:100%;background:#f1f0e1;border:1px solid #94aaa0;border-radius:3px;color:#153334;padding:7px 6px;font-size:.88rem}
+.debut-form button{width:100%}.desk-group{margin-top:18px;min-width:0;scroll-margin-top:52px}.desk-group h3{color:#f7d695}
+.desk-actions,.desk-slots{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.desk-actions select{margin-left:auto}
+.desk-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #34544d;font-size:.81rem;line-height:1.4}
+.desk-row span{color:#c0d3c5}.desk-row b{text-align:right;font-variant-numeric:tabular-nums}.desk-row.own span,.desk-row.own b{color:#ffce78}
+.desk-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.desk-week label{text-align:center}.desk-week select{width:100%;padding:6px 2px}
+.desk-body button:disabled{opacity:.5}.desk-body button:enabled:hover{background-color:#355651}.desk-body .accent:enabled:hover{background-color:#ffce79}
+.investment,.offer{border-top:1px solid #416059;padding:10px 0}.investment small{margin-left:8px;font-size:.75rem}.investment button{display:block;margin-top:6px}
+.desk-group>button{margin:3px 6px 3px 0}.journal-copy{font-size:1rem;margin:14px 0}
+.desk-slots{border-top:1px solid #426157;padding-top:13px;margin-top:16px;align-items:end}
+.desk-body .entry-link{display:block;text-align:left;width:100%;border:0;border-bottom:1px solid #38584f;border-radius:0;background:none;font-weight:normal}
+.entry-link[aria-pressed=true]{color:#ffce78}
+#deskNotice{margin:0 23px 12px;font-size:.82rem;color:var(--gold)}#deskNotice:empty{display:none}
+.managed-range{grid-template-columns:1fr auto}.managed-range output{font-variant-numeric:tabular-nums}
+
+/* Alert Strip, Linescore Table, Leaders, WBC */
+.alert-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:14px;background:#16393c;border-left:3px solid var(--gold);border-radius:3px}
+.alert-strip p{margin:0;font-size:.84rem;color:#f5ebd4;line-height:1.45}.alert-strip button{padding:6px 12px;font-size:.8rem}
+.linescore-wrap{overflow-x:auto;margin:8px 0 10px;border:1px solid #3a5a53;border-radius:3px;background:#0c2326}
+.linescore{width:100%;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums}
+.linescore th,.linescore td{padding:5px 7px;text-align:center;border-bottom:1px solid #284440}
+.linescore th{color:#a8c2b7;font-weight:700;background:#133034}.linescore td:first-child,.linescore th:first-child{text-align:left;padding-left:10px;font-weight:700}
+.linescore td.tot{color:var(--gold);font-weight:800;border-left:1px solid #3a5a53}
+.playlog-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.playlog-list li{font-size:.78rem;color:#d2e2d7;padding:4px 8px;background:#133033;border-left:2px solid #72b2a4}
+.sub-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sub-pills button{padding:5px 10px;font-size:.77rem;background:#153437;border-color:#4d7068}
+.sub-pills button[aria-pressed=true]{background:var(--gold);color:#10292e;border-color:var(--gold)}
+
+/* Goals, Trust, Fame Meters */
+.meter-card{padding:10px 0;border-bottom:1px solid #34544d}
+.meter-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.82rem;margin-bottom:6px}
+.meter-top b{color:#ffe09c}
+.meter-bar{height:7px;background:#1d3f42;border-radius:4px;overflow:hidden}
+.meter-bar i{display:block;height:100%;background:linear-gradient(90deg,#7cc6b3,var(--gold))}
+.meter-meta{display:flex;justify-content:space-between;font-size:.74rem;color:#adc5ba;margin-top:4px}
+.goal-done{color:#8ff0bc;font-weight:700}
+
+/* Rig2D Heroine Manager Stage & Dialogue Events */
+.manager-layout{display:grid;grid-template-columns:minmax(220px,295px) 1fr;gap:20px;align-items:start}
+.heroine-stage-card{background:#0b2226;border:1px solid #3e6059;border-radius:4px;overflow:hidden}
+.heroine-canvas-box{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(148,197,189,.22),rgba(8,25,30,.96) 75%);min-height:310px;overflow:hidden}
+.heroine-canvas-box canvas{width:100%;max-width:290px;max-height:100%;height:auto;object-fit:contain;display:block}
+.heroine-meta{padding:12px 14px;border-top:1px solid #32524c}
+.heroine-meta strong{display:block;font-size:1.05rem}.heroine-meta small{display:block;color:#b7cfc4;font-size:.78rem;margin-top:2px}
+.heroine-switcher{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.heroine-switcher button{padding:7px 4px;font-size:.76rem;background:#143235;border-color:#4b6c65;display:grid;gap:2px;justify-items:center}
+.heroine-switcher button small{font-size:.68rem;color:#c3d7cb;font-weight:600}
+.heroine-switcher button[aria-pressed=true]{background:var(--accent,var(--gold));color:#0d2124;border-color:var(--accent,var(--gold))}
+.heroine-switcher button[aria-pressed=true] small{color:#122a2d}
+.speech-box{padding:13px 15px;background:#143337;border-left:3px solid var(--gold);border-radius:3px;margin:0 0 12px}
+.speech-box p{margin:0;font-size:.92rem;line-height:1.6;color:#f6f1e1;word-break:keep-all}
+.speech-box small{display:block;margin-top:6px;color:#b8d1c5;font-size:.76rem}
+.event-card{padding:14px 16px;background:#133034;border:1px solid #4c6f67;border-top:3px solid var(--gold);border-radius:4px;margin-bottom:14px}
+.event-card small{color:#ffdaa0;font-weight:700;font-size:.76rem}
+.event-card h4{margin:4px 0 8px;font-size:1.06rem}
+.event-card p{margin:0 0 12px;font-size:.88rem;line-height:1.58;color:#e5efe8;word-break:keep-all}
+.event-choices{display:grid;gap:8px}
+.event-choices button{text-align:left;padding:10px 12px;background:#1b3e42;color:var(--paper);border-color:#688b82;font-size:.85rem}
+.event-choices button.accent{background:#214c4d;color:#fff4d0;border-color:var(--gold);border-left:4px solid var(--gold)}
+.delta-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.delta-chips span{padding:3px 8px;border-radius:3px;background:#1b3e42;border:1px solid #598077;font-size:.74rem;color:#ffe2a6;font-weight:700}
+
+/* Media, Merchandise, Sponsors & Sports Newspaper */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi-box{padding:11px 12px;background:#143235;border-top:2px solid #6b9187;border-radius:3px}
+.kpi-box span{display:block;font-size:.74rem;color:#b8cfc3}.kpi-box strong{display:block;margin-top:4px;font:700 1.25rem/1.1 'Barlow Condensed',Arial,sans-serif;color:#fff2cc}
+.kpi-box small{display:block;margin-top:3px;font-size:.71rem;color:#9fc0b3}
+.news-article{padding:12px 0;border-bottom:1px solid #35544d}
+.news-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.news-tag{padding:2px 7px;border-radius:2px;background:#234a4c;color:#ffda96;font-size:.71rem;font-weight:800}
+.news-date{font-size:.74rem;color:#aac2b7}
+.news-article h4{margin:2px 0 5px;font-size:.98rem;line-height:1.35;color:#faf5e5}
+.news-article p{margin:0 0 6px;font-size:.83rem;line-height:1.55;color:#d6e4db;word-break:keep-all}
+.fan-comments{display:grid;gap:4px;margin-top:6px;padding-left:10px;border-left:2px solid #486b63}
+.fan-comments span{font-size:.75rem;color:#b8cfc4}
+.award-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;margin:3px 6px 3px 0;background:#1d4042;border:1px solid #8aa99e;border-radius:3px;font-size:.78rem;color:#ffdf9c;font-weight:700}
+.bracket-round{padding:8px 0;border-bottom:1px solid #34544d}.bracket-round strong{display:block;font-size:.82rem;color:#ffdaa0;margin-bottom:4px}
+
+/* Smooth AAA Menu Transitions */
+@keyframes dialogPop{0%{opacity:0;transform:translateY(12px) scale(.985)}100%{opacity:1;transform:none}}
+@keyframes deskEnter{0%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:none}}
+dialog[open]{animation:dialogPop .22s cubic-bezier(.22,1,.36,1)}
+.desk-body.tab-enter,.opening-stage.scene-enter{animation:deskEnter .20s cubic-bezier(.22,1,.36,1)}
+.desk-tabs button,.sub-pills button,.heroine-switcher button,.event-choices button{transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .12s ease}
+.desk-body button:enabled:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){dialog[open],.desk-body.tab-enter,.opening-stage.scene-enter{animation:none}}
+
+/* Front-and-Center Stat Banner, One-Stop Briefing Hub, Side-by-Side Batter/Pitcher Rankings */
+.front-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.front-stat{padding:10px 11px;background:linear-gradient(180deg,#15373b,#102b2e);border:1px solid #3c6058;border-top:2px solid var(--gold);border-radius:3px}
+.front-stat span{display:block;font-size:.71rem;color:#adc6bb;font-weight:700}
+.front-stat strong{display:block;margin-top:3px;font:italic 800 1.38rem/1 'Barlow Condensed',Arial,sans-serif;color:#fff4d2;font-variant-numeric:tabular-nums}
+.front-stat small{display:block;margin-top:3px;font-size:.7rem;color:#9dc0b3}
+.briefing-hub{padding:13px 15px;margin-bottom:15px;background:#133236;border:1px solid #4d7369;border-left:4px solid var(--gold);border-radius:4px}
+.briefing-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.briefing-head h3{margin:0;font-size:.98rem;color:#ffda8e}
+.briefing-head small{font-size:.76rem;color:#b8d1c5}
+.briefing-list{display:grid;gap:7px}
+.briefing-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;background:#0e272b;border:1px solid #365750;border-radius:3px}
+.briefing-item div{min-width:0}
+.briefing-item strong{display:block;font-size:.84rem;color:#f7f2e1}
+.briefing-item small{display:block;font-size:.74rem;color:#b3ccc0;margin-top:2px}
+.briefing-item button{flex:none;padding:6px 12px;font-size:.79rem;min-height:34px}
+.briefing-clear-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.briefing-clear-row button{flex:none;padding:7px 14px;font-size:.84rem;min-height:36px}
+.briefing-clear{margin:0;font-size:.84rem;color:#8ff0bc;font-weight:700}
+.rank-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.rank-card{padding:12px 14px;background:#0e272b;border:1px solid #385952;border-radius:4px}
+.rank-card h3{margin:0 0 8px;font-size:.96rem;color:#f7d695}
+.rival-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 14px;margin:14px 0 4px;background:linear-gradient(120deg,#1a2f32,#102529);border:1px solid #d48d5977;border-left:4px solid #f0955a;border-radius:4px}
+.rival-banner strong{display:block;font-size:.92rem;color:#ffd8a0}
+.rival-banner small{display:block;font-size:.78rem;color:#c2d7cc;margin-top:2px}
+.rival-badge{padding:4px 9px;border-radius:3px;font-size:.76rem;font-weight:800;background:#442718;color:#ffd07b;border:1px solid #f0955a88;white-space:nowrap}
+.milestone-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.milestone-card{padding:9px 10px;background:#0d2327;border:1px solid #2b4744;border-radius:4px;opacity:.62}
+.milestone-card.unlocked{opacity:1;border-color:#ffc25399;background:linear-gradient(160deg,#183a38,#0f272b)}
+.milestone-card strong{display:block;font-size:.82rem;color:#e6eee8}
+.milestone-card.unlocked strong{color:#ffd980}
+.milestone-card small{display:block;font-size:.71rem;color:#9ebdb2;margin-top:3px;line-height:1.35}
+
+@media(max-width:740px){
+  .front-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rival-banner{flex-direction:column;align-items:flex-start}
+  .rank-pair{grid-template-columns:1fr}
+  .manager-layout,.opening-rig-scene{grid-template-columns:1fr}
+  .heroine-switcher{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){.desk-link{grid-column:1/-1}.desk-link img{height:43px;width:67px}.desk-body,.desk-head{padding:12px 14px}.desk-tabs{padding:0 14px;gap:12px}.desk-pair{gap:13px}.debut-layout{display:block}.debut-layout .desk-hero{min-height:155px;margin-bottom:12px}.desk-week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:530px){.desk-pair{grid-template-columns:1fr;gap:0}.desk-row{padding:6px 0}.desk-tabs{gap:10px}.desk-tabs button{font-size:.82rem}.desk-actions select{margin-left:0}.desk-hero figcaption{padding:13px}.desk-fields{gap:8px}.desk-slots{gap:5px}}
+@media(max-height:530px) and (min-width:570px){.desk-link img{height:36px;width:57px}.desk-hero{min-height:130px}.debut-layout .desk-hero{min-height:220px}}
+
+/* Portrait Mobile Full-Sheet Dialogs, Single-Row Scroll Tabs & Touch-First Title */
+@media(max-width:640px){
+  .title-overlay{padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));align-items:end;background:radial-gradient(circle at 50% 24%,rgba(255,194,83,.15),transparent 52%),linear-gradient(180deg,rgba(6,22,28,.35) 0%,rgba(6,21,26,.82) 56%,rgba(5,19,24,.97) 100%)}
+  .title-panel{max-width:none;width:100%}
+  .title-logo{font-size:clamp(46px,13.5vw,68px);margin:8px 0 10px}
+  .title-lead{font-size:.88rem;line-height:1.52;margin-bottom:12px}
+  .title-meta{font-size:.8rem;margin-bottom:14px;padding:8px 11px}
+  .title-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .title-actions #titleVR,.title-actions #titlePrimary{grid-column:1/-1;min-height:50px;font-size:1rem;border-radius:6px}
+  .title-actions #titleCinematic,.title-actions #titleSix{min-height:44px;font-size:.85rem;padding:8px 10px;border-radius:6px}
+  .title-actions #titleClubhouse{grid-column:1/-1;justify-self:center;margin:2px 0 0;min-height:38px;padding:6px 12px}
+
+  #careerDialog,.opening-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border-left:0;border-right:0;border-bottom:0}
+  #careerDialog[open],.opening-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+  .opening-top{padding:max(12px,env(safe-area-inset-top)) 14px 10px;flex:none}
+  .opening-stage{flex:1;min-height:0;overflow-y:auto;padding:12px 14px;-webkit-overflow-scrolling:touch}
+  .opening-hero{display:flex;flex-direction:column;min-height:0;border-radius:8px;border:1px solid rgba(255,212,118,.26);background:#0a1f24}
+  .opening-hero img{position:static;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;z-index:auto}
+  .opening-hero::after{display:none}
+  .opening-hero figcaption{padding:14px 14px 16px}
+  .opening-hero h3,.opening-rig-copy h3{font-size:1.3rem}
+  .opening-rig-scene{gap:12px;min-height:0}
+  .opening-rig-canvas-wrap{min-height:200px;max-height:235px;border-radius:8px}
+  .opening-rig-canvas-wrap canvas{max-width:205px}
+  .opening-heroine-pills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0 8px}
+  .opening-heroine-pills button{padding:7px 2px;font-size:.74rem;min-height:40px;text-align:center}
+  .opening-foot{padding:10px 14px max(12px,env(safe-area-inset-bottom));flex:none;background:#0b2024}
+  .opening-nav button{min-height:44px;padding:8px 14px}
+
+  .desk-head{padding:max(10px,env(safe-area-inset-top)) 12px 8px 14px;flex:none}
+  .desk-head h2{font-size:1.18rem}
+  .desk-head small{font-size:.73rem;display:block;line-height:1.35;word-break:keep-all}
+  #deskClose{width:44px;height:44px;display:grid;place-items:center;flex:none}
+  .desk-tabs{position:static;flex:none;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;gap:14px;padding:0 24px 0 14px;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%)}
+  .desk-tabs::-webkit-scrollbar{display:none}
+  .desk-tabs button{flex:none;white-space:nowrap;scroll-snap-align:center;min-height:44px;padding:9px 2px;font-size:.86rem}
+  .desk-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px max(24px,env(safe-area-inset-bottom))}
+  .desk-body h3{font-size:.98rem;line-height:1.35;word-break:keep-all}
+  .desk-hero{display:flex;flex-direction:column;min-height:0;border-radius:8px;border:1px solid rgba(148,197,189,.24);background:#0b2227}
+  .desk-hero img{position:static;width:100%;height:auto;aspect-ratio:16/9;max-height:200px;object-fit:cover;z-index:auto}
+  .desk-hero::after{display:none}
+  .desk-hero figcaption{padding:11px 13px 12px}
+  .desk-body .desk-hero h3{font-size:1.22rem;margin:3px 0 2px}
+  .desk-body select,.desk-body input{font-size:16px;min-height:44px;padding:8px 9px}
+  .desk-week{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .desk-week label{text-align:left;font-size:.78rem}
+  .desk-week select{padding:8px 8px}
+  .desk-actions{gap:8px}.desk-actions button{min-height:44px;flex:1 1 auto}
+  .front-stats{gap:6px}.front-stat{padding:8px 8px}.front-stat strong{font-size:1.18rem}
+  .briefing-hub{padding:11px 12px}
+  .briefing-head{flex-direction:column;align-items:flex-start;gap:3px;word-break:keep-all}
+  .briefing-item{flex-direction:column;align-items:stretch;gap:8px}.briefing-item button{width:100%;min-height:42px}
+  .briefing-clear-row{flex-direction:column;align-items:stretch;gap:8px}.briefing-clear-row button{width:100%;min-height:44px}
+  .heroine-switcher{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:10px}
+  .heroine-switcher button{padding:7px 2px;min-height:42px;font-size:.75rem}
+  .heroine-switcher button small{display:none}
+  .heroine-canvas-box{min-height:210px;height:220px;max-height:220px}
+  .heroine-canvas-box canvas{width:auto;height:100%;max-width:100%;max-height:220px}
+  .event-pinup-stage{padding:11px 12px;margin-bottom:12px}
+  .event-pinup-head{margin-bottom:8px}
+  .event-pinup-head h4{font-size:1.05rem;line-height:1.28;word-break:keep-all}
+  .event-pinup-frame{margin-bottom:9px}
+  .event-pinup-frame figcaption{padding:8px 10px;gap:7px;font-size:.78rem}
+  .event-pinup-frame figcaption button{width:100%;min-height:40px;font-size:.8rem}
+  .event-pinup-prompt{font-size:.86rem;line-height:1.5;margin-bottom:10px}
+  .event-choices button{min-height:46px;padding:10px 12px;font-size:.84rem;line-height:1.38;word-break:keep-all}
+  .sub-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .sub-pills::-webkit-scrollbar{display:none}
+  .sub-pills button{flex:none;white-space:nowrap;min-height:38px}
+  .locker-slots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .locker-slots::-webkit-scrollbar{display:none}
+  .locker-slot{flex:0 0 138px;scroll-snap-align:start;border-radius:6px}
+  .pinup-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin:6px 0}
+  .pinup-filters::-webkit-scrollbar{display:none}
+  .pinup-filters button{flex:none;white-space:nowrap;min-height:36px;padding:5px 12px;border-radius:18px;font-size:.78rem}
+  .pinup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body.no-vr #deskEnterVR,body.no-vr #allStarEnterVR,body.no-vr #wbcEnterVR{display:none!important}
+  .pinup-card{padding:6px;border-radius:6px}
+  .pinup-card strong{font-size:.78rem}
+  .pinup-card small{font-size:.69rem}
+  #deskNotice{flex:none;margin:0;padding:8px 14px max(10px,env(safe-area-inset-bottom));background:#0c2226;border-top:1px solid #35544d}
+}
+
+/* Premium Glass Elevation & Hierarchy Polish for Career Hub */
+#careerDialog,.opening-dialog{scrollbar-width:thin;scrollbar-color:#5b847b #0c2327}
+.front-stat,.kpi-box,.rank-card,.event-card,.briefing-hub,.heroine-stage-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(4,14,18,.26)}
+.desk-link{border-radius:6px;background:linear-gradient(110deg,#193b3d,#132f33);border-color:rgba(148,197,189,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.title-meta{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:4px;border:1px solid rgba(255,194,83,.25);border-left:3px solid var(--gold)}
+.event-pinup{display:block;width:100%;max-height:240px;object-fit:cover;object-position:center 22%;margin:8px 0;border:1px solid rgba(255,209,92,.38);border-radius:3px}
+.event-pinup-stage{padding:16px 18px;margin-bottom:16px;background:linear-gradient(180deg,#122f35,#0c2227);border:1px solid rgba(255,209,92,.48);border-top:3px solid var(--gold);border-radius:6px;box-shadow:0 10px 28px rgba(3,12,16,.38)}
+.event-pinup-head{margin-bottom:10px}
+.event-pinup-head small{color:#ffdaa0;font-weight:700;font-size:.8rem;display:block}
+.event-pinup-head h4{margin:4px 0 0;font-size:1.22rem;color:#fff6dc}
+.event-pinup-frame{margin:0 0 12px;border-radius:6px;overflow:hidden;border:1px solid rgba(255,209,92,.42);background:#071519}
+.event-pinup-full{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#071519}
+.event-pinup-frame figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;background:#0b1f24;border-top:1px solid rgba(255,209,92,.22);font-size:.86rem;font-weight:700;color:#ffe4a8}
+.event-pinup-frame figcaption button{padding:7px 12px;font-size:.8rem}
+.event-pinup-prompt{margin:0 0 12px;font-size:.95rem;line-height:1.62;color:#eef6f0;word-break:keep-all}
+.locker-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.locker-slot{display:flex;flex-direction:column;gap:4px;padding:6px;text-align:left;background:#0a1f25;border:1px solid rgba(232,240,224,.18);color:var(--paper);cursor:pointer}
+.locker-slot[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#122f37}
+.locker-slot img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#071418}
+.locker-slot small{font-size:.7rem;color:var(--gold)}
+.locker-slot strong{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinup-filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pinup-filters button{padding:5px 10px;font-size:.78rem;background:#0e252c;border:1px solid rgba(232,240,224,.18);color:#c7ddd5}
+.pinup-filters button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0a1c20;font-weight:700}
+.pinup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin-top:10px}
+.pinup-card{display:flex;flex-direction:column;gap:4px;padding:7px;text-align:left;background:#0b2026;border:1px solid rgba(232,240,224,.16);color:var(--paper);cursor:pointer;transition:border-color .14s}
+.pinup-card:hover{border-color:rgba(255,209,92,.65)}
+.pinup-card.locked .pinup-thumb-wrap img{filter:brightness(.16) saturate(.2) blur(4px)}
+.pinup-thumb-wrap{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;background:#061216}
+.pinup-thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.pinup-tier-tag{position:absolute;left:5px;top:5px;padding:2px 6px;font-size:.68rem;font-weight:800;backdrop-filter:blur(4px)}
+.pinup-mounted-tag{position:absolute;right:5px;top:5px;padding:2px 6px;font-size:.66rem;font-weight:700;background:rgba(255,209,92,.92);color:#0b1a1e}
+.pinup-lock-icon{position:absolute;inset:0;display:grid;place-items:center;font-size:1.3rem}
+.pinup-card strong{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinup-card small{font-size:.72rem;color:#9ebdb3;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pinup-lightbox{display:grid;grid-template-columns:minmax(260px,1.5fr) 1fr;gap:14px;align-items:start}
+.pinup-lightbox img{width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid rgba(255,209,92,.45);border-radius:6px}
+.pinup-locked-stage{width:100%;aspect-ratio:3/2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:#07151a;border:1px dashed rgba(255,209,92,.35);border-radius:6px;color:#b8d5cb}
+.pinup-quote{font-size:.96rem;color:#f7f3e3;margin:0 0 8px;line-height:1.5;word-break:keep-all}
+.studio-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;line-height:1.3;padding:9px 14px}
+.studio-cta strong{font-size:.92rem;word-break:keep-all}
+.studio-cta small{font-size:.73rem;font-weight:600;opacity:.86;word-break:keep-all}
+.pinup-modal-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(4,14,18,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:deskEnter .18s ease}
+.pinup-modal{width:min(820px,100%);max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#112f34,#0b2025);border:1px solid rgba(255,209,92,.5);border-top:3px solid var(--gold);border-radius:12px;padding:14px 16px 16px;box-shadow:0 22px 64px rgba(0,0,0,.68)}
+.pinup-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pinup-modal-head small{display:block;font-size:.74rem;font-weight:700;color:var(--gold)}
+.pinup-modal-head h4{margin:2px 0 0;font-size:1.08rem;color:#fff6dc;line-height:1.3;word-break:keep-all}
+.pinup-modal-close{width:40px;height:40px;flex:none;padding:0;border:0;font-size:26px;line-height:1;display:grid;place-items:center;color:#dcebe3;background:rgba(255,255,255,.06);border-radius:8px}
+@media(max-width:720px){
+  .pinup-lightbox{grid-template-columns:1fr;gap:12px}
+  .pinup-modal{padding:12px 13px 14px;border-radius:12px}
+  .pinup-modal-head h4{font-size:1rem}
+  .pinup-quote{font-size:.88rem}
+  .studio-cta{width:100%}
+}
+@media(max-width:640px){
+  .event-pinup-stage{padding:11px 12px;margin-bottom:12px}
+  .event-pinup-head{margin-bottom:8px}
+  .event-pinup-head h4{font-size:1.05rem;line-height:1.28;word-break:keep-all}
+  .event-pinup-frame{margin-bottom:9px}
+  .event-pinup-frame figcaption{padding:8px 10px;gap:7px;font-size:.78rem}
+  .event-pinup-frame figcaption button{width:100%;min-height:40px;font-size:.8rem}
+  .event-pinup-prompt{font-size:.86rem;line-height:1.5;margin-bottom:10px}
+  .locker-slots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .locker-slots::-webkit-scrollbar{display:none}
+  .locker-slot{flex:0 0 138px;scroll-snap-align:start;border-radius:6px}
+  .pinup-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin:6px 0}
+  .pinup-filters::-webkit-scrollbar{display:none}
+  .pinup-filters button{flex:none;white-space:nowrap;min-height:36px;padding:5px 12px;border-radius:18px;font-size:.78rem}
+  .pinup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pinup-card{padding:6px;border-radius:6px}
+  .pinup-card strong{font-size:.78rem}
+  .pinup-card small{font-size:.69rem}
+}
+
+/* 10-Stat Growth Panel, Pitch Lineage Tree & 8-Way Wheel Allocator */
+.ovr-summary{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:10px 12px;margin-bottom:12px;background:#0c2429;border:1px solid #3c5f58;border-left:3px solid var(--gold);border-radius:4px}
+.ovr-badge{padding-right:14px;border-right:1px solid rgba(190,216,208,.22);text-align:center}
+.ovr-badge small{display:block;font-size:.70rem;color:#aac4b8;font-weight:700}
+.ovr-badge strong{display:block;font:italic 800 32px/1 'Barlow Condensed',Impact,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.ovr-prog{min-width:0}
+.ovr-prog .desk-muted{margin:5px 0 0;font-size:.74rem}
+.stat10-col{padding:10px 12px;background:#0d252a;border:1px solid #34564f;border-radius:4px}
+.stat10-col h4{margin:0 0 8px;font-size:.86rem;color:#f7d695}
+.stat10-row{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(90,130,122,.22)}
+.stat10-row:last-child{border-bottom:0}
+.stat10-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;grid-column:1/-1;font-size:.80rem}
+.stat10-head span{color:#d3e4db}
+.stat10-head strong{color:var(--gold);font-variant-numeric:tabular-nums;font-size:.86rem}
+.stat10-bar{height:5px;border-radius:99px;background:#1c3d41;overflow:hidden}
+.stat10-bar i{display:block;height:100%;background:linear-gradient(90deg,#64c7b0,var(--gold))}
+.stat10-row small{font-size:.69rem;color:#9ebdb2;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.locker-wheel-layout{display:grid;grid-template-columns:246px minmax(0,1fr);gap:18px;align-items:center;padding:12px;background:#0c2328;border:1px solid #395c55;border-radius:5px}
+.locker-wheel-dial{position:relative;width:236px;height:236px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 50%,#14383e 0%,#091d22 76%);border:1px solid rgba(190,220,210,.26)}
+.lw-ring{position:absolute;inset:30px;border-radius:50%;border:1px dashed rgba(170,210,198,.22);pointer-events:none}
+.lw-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 4px;line-height:1.1}
+.lw-center{left:50%;top:50%;width:64px;height:64px;border-radius:50%;background:#184247;border:2px solid var(--gold);text-align:center}
+.lw-center strong{font-size:.82rem;color:#fff6dc}
+.lw-center small{font-size:.62rem;color:#a8cdc0}
+.lw-dir{width:60px;height:40px;border-radius:7px;background:#113137;border:1px solid rgba(170,206,196,.26);color:#c4dad1;font-size:.68rem}
+.lw-dir.is-filled{border-color:var(--pitch-col,var(--gold));color:#f7f3e4;background:#163d44}
+.lw-dir[aria-pressed=true]{background:var(--gold);color:#10272a;border-color:#fff2bd;box-shadow:0 0 12px rgba(255,194,83,.42);z-index:2}
+.lw-arrow{font-size:.66rem;opacity:.8}
+.lw-dir strong{max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.70rem}
+.lw-inspector{min-width:0}
+.lw-inspector h4{margin:0 0 4px;font-size:.92rem;color:#fff5db}
+.lw-pitch-picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lw-pick{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;min-height:36px;background:#14363c;border:1px solid rgba(180,212,204,.30);color:#eef5f0;font-size:.78rem}
+.lw-pick.accent{background:var(--gold);color:#10272a;border-color:var(--gold)}
+.lw-pick small{font-size:.68rem;opacity:.8}
+.lw-dot{width:8px;height:8px;border-radius:50%;background:var(--pitch-col,var(--gold));flex:none}
+
+.pt-learning-banner{padding:9px 12px;margin-bottom:10px;background:#0d262b;border:1px solid #3b6058;border-left:3px solid var(--gold);border-radius:4px}
+.pt-learning-banner p,.pt-learning-banner small{margin:4px 0 0}
+.pt-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pt-branch{padding:10px;background:#0c2328;border:1px solid #355851;border-radius:4px;display:grid;align-content:start;gap:7px}
+.pt-branch h4{margin:0 0 2px;font-size:.86rem;color:#f7d695}
+.pt-node{padding:8px 9px;background:#112f35;border:1px solid #365852;border-left:3px solid var(--pitch-col,var(--gold));border-radius:4px;display:grid;gap:4px}
+.pt-node.is-owned{background:#133839;border-color:rgba(130,224,186,.40)}
+.pt-node.is-learning{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,194,83,.35)}
+.pt-node.is-locked{opacity:.66}
+.pt-node-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.83rem}
+.pt-node-head strong{color:#f7f4e4}
+.pt-node-head span{font-size:.73rem;color:#a8c8bd;font-variant-numeric:tabular-nums}
+.pt-meta{font-size:.71rem;color:#b2cec3;line-height:1.35}
+.pt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.pt-foot small{font-size:.70rem;color:#b5d1c6;font-variant-numeric:tabular-nums}
+.pt-foot button{padding:4px 9px;min-height:30px;font-size:.73rem;background:#184247;border-color:var(--gold);color:#ffeaad}
+.pt-state{font-size:.71rem;font-weight:700}
+.pt-state.is-owned{color:#8ff0bc}
+.pt-state.is-learning{color:var(--gold)}
+.pt-state.is-locked{color:#9ab6ac}
+
+@media(max-width:740px){
+  .locker-wheel-layout{grid-template-columns:1fr;justify-items:center}
+  .lw-inspector{width:100%}
+  .pt-branches{grid-template-columns:1fr}
+}
+@media(max-width:530px){
+  .ovr-summary{grid-template-columns:1fr;gap:8px}
+  .ovr-badge{padding:0 0 6px;border-right:0;border-bottom:1px solid rgba(190,216,208,.22);display:flex;align-items:baseline;justify-content:space-between}
+}
+
+
+/* Season desk. Keep the fixture and decision buttons in the first viewport. */
+:where(button,a,input,select,summary):focus-visible{outline:3px solid #ffe699!important;outline-offset:2px}
+body.no-vr #enterVR,body.no-vr #xrNote,body.new-career :is(#enterScreen,#recordOpen,.lineup-top,.playerline){display:none!important}
+body.no-vr .entry,body.new-career .entry{grid-template-columns:minmax(0,1fr)}
+body.no-vr .entry button,body.new-career .entry button{width:100%}
+body.new-career.no-vr .entry{display:none}
+body.new-career .desk-link{margin-block:5px 10px;min-height:80px}
+body.new-career.no-vr .desk-link{background:#ffd16f;color:#122d2b;border-color:#ffd16f}
+body.new-career.no-vr .desk-link :is(strong,i){color:#112d28}
+body.new-career.no-vr .desk-link small{color:#385444}
+.mast .nav-button,.mode-pick button,.roles button{min-height:44px}
+#careerDialog[open]{display:flex;flex-direction:column;overflow:hidden;width:min(1020px,calc(100vw - 32px));max-height:min(92dvh,940px);border:1px solid #42655f;border-radius:5px;box-shadow:none;background:#0e2729}
+#careerDialog .desk-head,#careerDialog .desk-tabs,#deskNotice{flex:0 0 auto}
+#careerDialog .desk-head{padding:14px 23px 10px}
+.desk-head h2{font-size:23px;letter-spacing:-.03em}
+#careerDialog .desk-tabs{background:#0e2729;backdrop-filter:none;gap:22px}
+#careerDialog .desk-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 2px;background:none;box-shadow:none;min-height:46px;font-size:15px;border-radius:0}
+#careerDialog .desk-tabs button[aria-pressed=true]{border-bottom:3px solid #ffd274;color:#ffd274}
+#careerDialog .desk-tabs .tab-badge{position:static;animation:none;transform:none;color:#ffd274;background:none;padding:0;min-width:0;font-size:14px;line-height:1}
+#careerDialog #deskBody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:16px 23px;scrollbar-color:#52726a #102c2c}
+#careerDialog :is(button,select,input){min-height:44px;box-shadow:none}
+#careerDialog .desk-group{background:#143234;border:1px solid #2c4f4e;border-radius:4px;box-shadow:none;min-width:0}
+#careerDialog :is(p,h3,span,small,b){word-break:keep-all;overflow-wrap:anywhere}
+#careerDialog .desk-group h3{font-size:17px}
+#deskNotice:empty{display:none}
+#deskNotice:not(:empty){min-height:40px;margin:0;padding:10px 22px;background:#1a3d3a;border-top:1px solid #355955;font-size:14px;color:#ffe4a0}
+.fixture-ticket{position:relative;display:flex;flex-direction:column;padding:19px 24px;margin:0 0 15px;background:linear-gradient(100deg,#173d36fa,#123433e6 60%,#133634db),url("./assets/story/opening.webp") center 52%/cover;border:1px solid #43726a;border-radius:4px}
+.ticket-kicker,.ticket-state{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;font-size:14px;line-height:1.55;color:#c2dace;flex-wrap:wrap}
+.ticket-kicker strong{color:#ffdb8b;font-weight:750}
+.ticket-matchup{display:grid;grid-template-columns:1fr 85px 1fr;align-items:center;margin:14px 0 18px;padding:0 16px}
+.ticket-team{display:flex;gap:14px;align-items:center;min-width:0}
+.ticket-team:last-child{flex-direction:row-reverse;text-align:right}
+.ticket-team b{display:block;font-size:clamp(19px,2.1vw,26px);font-weight:800;line-height:1.3;color:#fffbe7;letter-spacing:-.035em}
+.ticket-team small{display:block;font-size:14px;color:#bfd7ce;margin-top:6px;font-variant-numeric:tabular-nums}
+.ticket-crest{flex:0 0 76px}
+.ticket-crest svg{display:block;width:100%;height:auto}
+.match-versus{text-align:center;color:#92bcb2;font:italic 800 22px/1.1 Arial,sans-serif}
+.ticket-state{padding-top:11px;border-top:1px solid #cee5bf40}
+.ticket-state strong{color:#ecf4dd}
+#careerDialog .desk-actions.ticket-actions{display:flex;align-items:center;gap:8px;margin:12px 0 0;justify-content:flex-start;flex-wrap:wrap}
+.ticket-actions :is(button,select){min-width:116px}
+#careerDialog .ticket-actions .accent{flex:1 1 210px;max-width:460px;font-weight:800;font-size:17px;min-height:50px}
+.delegate-box{display:flex;gap:7px;margin-left:auto}
+.delegate-box select{width:112px}
+.season-shortcuts:empty{display:none}
+#careerDialog .front-stats{gap:0;border-block:1px solid #36605a;margin:0 0 15px;padding:14px 0}
+#careerDialog .front-stat{background:none;border:0;border-right:1px solid #2e504b;border-radius:0;box-shadow:none;padding:0 12px;gap:4px;min-width:0;align-items:start}
+#careerDialog .front-stat:last-child{border:0}
+.front-stat strong{font-variant-numeric:tabular-nums}
+#careerDialog .front-stat small{font-size:12px;line-height:1.45;color:#a7c5bc}
+#careerDialog .stage-bets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#careerDialog .stage-bets button{background:#0f292b;border:1px solid #42635c;min-height:66px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:10px 12px}
+#careerDialog .stage-bets button[aria-pressed=true]{border-color:#f6cc71;color:#ffe6a6;background:#26473e}
+#careerDialog .stage-bets strong{font-size:15px;color:inherit}
+#careerDialog .stage-bets small{font-size:13px;color:#b8d1c7}
+#careerDialog .pinup-card .new-photo{position:absolute;top:7px;right:6px;padding:4px 6px;background:#ffd274;font-weight:800;font-size:11px;color:#132c29}
+#careerDialog .pinup-filters{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:7px 0}
+#careerDialog .pinup-filters button{line-height:1.2}
+#careerDialog .locker-slot img:not([src]){visibility:hidden}
+@media(max-width:830px){
+ #careerDialog .front-stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+ #careerDialog .front-stat:nth-child(3n){border:0}
+ #careerDialog .desk-tabs{gap:13px}
+ .ticket-matchup{padding:0;grid-template-columns:1fr 65px 1fr}
+ .ticket-crest{flex-basis:60px}
+}
+@media(max-width:680px){
+ #careerDialog[open]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;inset:0;margin:0;border:0;border-radius:0}
+ #careerDialog .desk-head{padding:max(10px,env(safe-area-inset-top)) 12px 6px}
+ .desk-head h2{font-size:20px}
+ #careerDialog .desk-head small{font-size:12px}
+ #careerDialog .desk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;overflow:visible;padding:0 12px}
+ #careerDialog .desk-tabs button{padding:0 2px;font-size:14px;min-height:44px}
+ #careerDialog #deskBody{padding:12px 12px max(22px,env(safe-area-inset-bottom))}
+ #careerDialog .ticket-matchup{grid-template-columns:1fr 54px 1fr;align-items:start;margin:10px -6px}
+ #careerDialog .ticket-team{flex-direction:column;text-align:center;gap:6px}
+ .ticket-team b{font-size:15px}
+ .ticket-team small{font-size:13px;margin-top:2px}
+ .ticket-crest{width:54px;flex-basis:54px}
+ .match-versus{margin-top:19px;font-size:17px}
+ .fixture-ticket{padding:13px 12px;margin-bottom:12px}
+ .ticket-state,.ticket-kicker{font-size:13px}
+ #careerDialog .ticket-actions .accent{flex-basis:100%;max-width:none}
+ .delegate-box{margin:0;flex:1 1 100%}
+ .delegate-box :is(select,button){flex:1 1 45%;min-width:0}
+ #careerDialog .front-stat{padding:0 6px}
+ #careerDialog .front-stat strong{font-size:20px}
+ #careerDialog .front-stat small{font-size:11px}
+ #careerDialog .stage-bets{grid-template-columns:1fr}
+ #careerDialog .stage-bets button{min-height:60px}
+ #careerDialog .debut-layout{display:flex;flex-direction:column}
+ #careerDialog .debut-layout .desk-hero{display:none}
+ .new-career .desk-link{grid-column:1/-1}
+ #careerDialog .pinup-filters{display:flex;flex-wrap:nowrap;overflow-x:auto}
+ #careerDialog .pinup-filters button{white-space:nowrap;flex:0 0 auto}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #careerDialog .desk-head{padding:5px 14px}
+ #careerDialog .desk-tabs{display:flex;flex-wrap:nowrap;gap:15px;overflow-x:auto}
+ #careerDialog .desk-tabs button{flex:0 0 auto}
+ #careerDialog #deskBody{padding-top:8px}
+ .ticket-matchup{margin-block:8px}
+ .ticket-crest{flex-basis:50px}
+ .ticket-state{padding-top:5px}
+}
+
+
+#careerDialog .desk-group{padding:16px 18px}
+#careerDialog .scout-note{margin:14px 0;border-block:1px solid #365753;padding:12px 0}
+.scout-note b{color:#ffdc8a;font-size:16px}
+.scout-note p{margin:6px 0 0;color:#d1e4da;line-height:1.55;font-size:14px}
+#careerDialog .desk-tabs .has-alert:after{display:none}
+#careerDialog .ticket-team.ours .ticket-crest svg{filter:none}
+@media(max-width:680px){
+ #careerDialog .desk-group{padding:13px 12px}
+ #careerDialog .desk-fields{gap:14px 10px}
+ #careerDialog .desk-fields label{font-size:14px}
+ #careerDialog .debut-form{padding-top:5px}
+}
+
+
+/* Training and progression */
+.trainer-tabs,.routine-presets,.routine-tools,.routine-run,.training-projection,#recentGrowth{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.trainer-tabs{margin:0 0 14px;gap:3px;background:#091f21;padding:4px;border-radius:4px}
+#careerDialog .trainer-tabs button{border:0;border-radius:3px;margin:0;flex:1 1 0;background:none;color:#c6d8d1;font-size:15px;padding:0 5px;line-height:1.2}
+#careerDialog .trainer-tabs button[aria-pressed=true]{background:#2b574e;color:#fff7dd}
+#careerDialog #recentGrowth{width:100%;justify-content:space-between;min-height:49px;padding:9px 16px;margin:0 0 14px;color:#a1ebcf;border-radius:3px;background:#193c39;border:1px solid #386558}
+#recentGrowth b{font-weight:750;font-variant-numeric:tabular-nums}
+#recentGrowth span{color:#e2efdf;font-size:13px}
+.skillboard{display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:1px;align-items:stretch;background:#2a524e}
+.skillboard>div{display:flex;flex-direction:column;align-items:start;justify-content:center;background:#143635;padding:12px 18px;min-width:0;gap:5px}
+.skillboard>div:first-child{background:#21433c}
+.skillboard strong{font-size:25px;color:#fff8e3;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.skillboard small{font-size:13px;font-weight:500;color:#b6d5cc}
+.skillboard>div>small:last-child{font-size:12px;color:#9fe1c6}
+.skillboard .meter-bar{height:4px;width:100%;margin:1px 0}
+.skillboard .skill-level strong,.skillboard .skill-level small:first-child{color:#ffda84}
+.assessment-note{display:block;margin:8px 0 10px;color:#a1bdb6;font-size:13px}
+#careerDialog #routineEditor h3{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:16px;gap:10px}
+#routineEditor h3 span{font-size:14px;color:#a3ddc4}
+#routineEditor h3 span.tired{color:#ffaf7f}
+.routine-tools,.routine-presets{margin:12px 0}
+#careerDialog .routine-presets button,#careerDialog .routine-tools button{margin:0;min-width:0;font-size:14px;line-height:1.2;padding:8px 12px;background:#132c2d;color:#e4f0e7;border:1px solid #55736c;border-radius:3px}
+#careerDialog .routine-presets button{flex:1 1 auto}
+#careerDialog :is(.routine-presets,.routine-tools) button[aria-pressed=true]{background:#8bd7c1;color:#0f302f;border-color:transparent}
+#careerDialog #routine-coach{border-color:#cfb26d;color:#ffe091}
+#careerDialog .routine-tools #routine-autoRest{margin-right:auto}
+#careerDialog .routine-tools button:disabled{opacity:.5}
+.training-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.training-days label{min-width:0;background:#1b4240;border-radius:3px}
+.training-days label>span{display:flex;align-items:center;justify-content:space-between;min-height:36px;padding:4px 10px;font-weight:750;font-size:15px}
+.training-days label small{font-size:12px;color:#accdc6;font-variant-numeric:tabular-nums}
+.training-days label.upcoming span{color:#ffdb85}
+.training-days label.upcoming{box-shadow:inset 0 3px #ffd17a}
+#careerDialog .training-days select{width:100%;min-width:0;max-width:100%;padding:5px;font-size:14px;line-height:1.3;border:1px solid #618278;background:#0c2927;color:#fffce9;border-radius:3px;color-scheme:dark}
+.training-projection{margin:16px 0 12px;border-top:1px solid #41615e;padding-top:14px;font-size:14px;line-height:1.55;color:#c1dfd2;font-variant-numeric:tabular-nums}
+.training-projection b{font-size:15px;color:#f3efd5}
+.training-projection small{color:#ffdc8c}
+#careerDialog .routine-run button{margin:0;flex:0 0 auto;min-height:49px}
+.routine-run small{color:#b6d0c5;flex:1 1 220px;line-height:1.6;font-size:13px}
+@media(max-width:860px){
+ .training-days{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #careerDialog .routine-tools button{padding-inline:9px}
+ .skillboard>div{padding:12px}
+ .skillboard strong{font-size:21px}
+}
+@media(max-width:590px){
+ #careerDialog .trainer-tabs button{font-size:13px;padding:0 2px;white-space:normal;word-break:keep-all}
+ #careerDialog .trainer-tabs{gap:1px;padding:3px;margin-bottom:9px}
+ .skillboard{grid-template-columns:repeat(3,1fr)}
+ .skillboard .skill-level{display:grid;grid-column:1/-1;align-items:center;grid-template-columns:auto auto 1fr auto;gap:7px}
+ .skillboard .skill-level strong{font-size:17px}
+ .skillboard>div{padding:9px 7px}
+ .skillboard>div>small:last-child,.skillboard small{font-size:11px}
+ .skillboard strong{font-size:19px}
+ .assessment-note{line-height:1.45;font-size:12px}
+ .training-days{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .training-days label>span{min-height:28px;font-size:13px}
+ #careerDialog .training-days select{font-size:13px;padding-inline:3px}
+ #careerDialog .routine-tools,#careerDialog .routine-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #careerDialog .routine-tools button,#careerDialog .routine-presets button{padding:5px 4px;font-size:13px;line-height:1.32;word-break:keep-all}
+ #careerDialog .routine-tools #routine-autoRest{margin:0;text-align:center}
+ #careerDialog .routine-tools{grid-template-columns:1fr 1fr}
+ #careerDialog .routine-run .accent{width:100%}
+ .routine-run small{font-size:12px}
+ #careerDialog #recentGrowth{gap:4px}
+ .training-projection{gap:4px;font-size:13px}
+}
+
+
+#careerDialog .ovr-summary{display:block}
+@media(min-width:365px) and (max-width:590px){
+ .training-days{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .training-days label>span{padding-inline:6px}
+}
+
+
+/* Transfer desk. Keep the same baselines for the three clubs. */
+.market-head,.market-club,.market-race{display:flex;gap:12px;align-items:center}
+.market-head{justify-content:space-between;margin:3px 0 15px}
+.market-head h3,.market-head p{margin:0!important}
+.market-head p{padding-top:5px;font-size:14px;color:#c6dbd2}
+.market-head>strong{flex:none;color:#ffd17e;font-variant-numeric:tabular-nums}
+.contract-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.market-choice{background:#133335;border-top:3px solid #477b70;padding:15px 16px;min-width:0;word-break:keep-all}
+.market-choice.reviewing{border-color:#ffc95c;background:#193b38}
+.market-choice small,.market-race span{color:#b9d4c9;font-size:13px}
+.market-club span{width:46px;flex:none;line-height:0}
+.market-club strong{display:block;font-size:17px;margin-top:3px}
+.market-race{gap:3px;flex-direction:column;align-items:flex-start;padding:13px 0 11px;border-bottom:1px solid #37554d;font-size:14px}
+.market-race strong{color:#9ce8c8}
+.market-incentive{display:grid;gap:4px;padding:12px 0 14px;font-size:14px;color:#ffda91}
+.market-detail .desk-row span{flex-shrink:0}
+#careerDialog .market-choice>button{width:100%;margin:0}
+.contract-sign{display:grid;grid-template-columns:auto 1fr;gap:7px}
+#careerDialog .contract-sign button{min-width:0;padding-inline:7px;margin:0}
+#careerDialog .contract-sign p{grid-column:1/-1;margin:0 0 6px;color:#fff2da;line-height:1.6;font-size:14px}
+#careerDialog #contractNext{margin-top:16px}
+@media(max-width:930px){
+ .contract-grid{gap:7px}
+ .market-choice{padding:12px 10px}
+ .market-club strong{font-size:15px}
+ .market-club{gap:7px}
+ .market-club span,.market-club svg{width:37px;height:37px}
+ .market-detail .desk-row{font-size:12px}
+}
+@media(max-width:760px){
+ .market-head{align-items:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+ .market-head p{font-size:13px}
+ .market-head>strong{font-size:14px}
+ .contract-grid{grid-template-columns:1fr;gap:10px}
+ .market-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 4px;padding:11px 12px}
+ .market-race{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:0 0 7px;font-size:13px}
+ .market-detail,.market-incentive,.contract-sign{grid-column:1/-1}
+ .market-detail{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}
+ .market-detail .desk-row{gap:4px;padding:0;border-bottom:none}
+ .market-detail .desk-row:nth-child(2){grid-area:2/1/3/3}
+ .market-detail .desk-row:nth-child(4){grid-column:1/-1}
+ .market-incentive{display:flex;justify-content:space-between;gap:6px;padding:3px 0;font-size:13px}
+ .market-choice small,.market-race span{font-size:12px}
+ #careerDialog .market-choice>button{grid-area:1/2;min-height:44px;padding-inline:13px;font-size:14px}
+}
+@media(max-width:380px){
+ .market-detail{display:block}
+ .market-choice .market-club span{display:none}
+ .market-choice .market-incentive{flex-wrap:wrap}
+}
+
+/* Keep frequent actions in view, including landscape phones. */
+#careerDialog #deskClose{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;padding:0}
+#careerDialog .desk-tabs button{min-width:44px}
+#careerDialog .contract-sign button{min-width:64px}
+#careerDialog .contract-sign :focus-visible{outline:3px solid #90ebd0;outline-offset:2px}
+#careerDialog .deadline-action{
+  width:100%;display:grid;grid-template-columns:1fr auto;gap:3px 14px;align-items:center;margin:0 0 12px;
+  padding:12px 18px;background:#ffce72;color:#10292c;text-align:left;border:0;border-radius:3px
+}
+.deadline-action b{grid-column:2;grid-row:1/3;font-size:15px}
+.deadline-action strong{font-size:16px}
+.deadline-action small{font-size:14px;font-weight:500}
+#careerDialog .album-tools{display:flex;flex-wrap:wrap;gap:8px 12px}
+#careerDialog .album-wide{display:contents}
+#careerDialog .album-compact{display:none}
+#careerDialog .album-tools .pinup-filters{margin:0;padding:0;flex-wrap:wrap;overflow:visible}
+.album-wide .pinup-filters:first-child{width:100%}
+#careerDialog .album-tools .pinup-filters button{border-radius:3px;font-size:13px}
+#careerDialog .album-ownership{border-left:1px solid #43665e;padding-left:12px}
+@media (max-width:900px){
+ #careerDialog .album-wide{display:none}
+ #careerDialog .album-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,.74fr);gap:8px}
+ #careerDialog .album-compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #careerDialog .album-compact select{min-width:0;width:100%;font-size:14px;background:#0c2628;color:#f3f0df;border:1px solid #52766c;border-radius:3px;padding-inline:8px}
+ #careerDialog .album-tools .album-ownership{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0}
+ #careerDialog .album-ownership button{min-width:0;padding-inline:3px}
+}
+@media (max-width:660px){
+ #careerDialog .album-tools{grid-template-columns:minmax(0,1fr)}
+ #careerDialog .league-views{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible}
+ #careerDialog .league-views button{padding-inline:4px}
+ #careerDialog .deadline-action{padding:10px 12px;gap:4px 6px}
+ .deadline-action strong,.deadline-action b{font-size:14px}
+ .deadline-action small{font-size:12px}
+}
+@media (max-width:380px){
+ .deadline-action b{grid-row:1}
+ .deadline-action small{grid-column:1/-1}
+}
+
+/* Keep mode, lineup and game entry reachable in a short headset window too. */
+#clubhouse .entry button,#clubhouse #playerOpen{min-height:44px}
+#clubhouse #playerOpen{display:flex;align-items:center}
+#clubhouse button:enabled:active,.mast button:enabled:active{transform:none;filter:brightness(1.16)}
+body:not(.new-career) #clubhouse .desk-link{min-height:48px}
+#clubhouse #modeHint{word-break:keep-all}
+@media(max-width:365px){
+ .mast .wordmark{display:none}
+ .lineup{gap:5px}
+}
+@media(max-height:560px) and (orientation:landscape) and (min-width:520px){
+ body:not(.in-game) .mast{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:6px}
+ body:not(.in-game) .mast .brand{gap:7px}
+ body:not(.in-game) .mast .brand-sub{display:none}
+ body:not(.in-game) .mast .wordmark{font-size:19px;white-space:nowrap}
+ body:not(.in-game) .mast .brand-mark{width:23px;height:23px}
+ body:not(.in-game) .mast nav{gap:6px}
+ body:not(.in-game) .mast .nav-button{padding:4px 10px;font-size:13px;white-space:nowrap}
+ body:not(.in-game):not(.in-catchball) #clubhouse{
+   left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));
+   display:grid;grid-template-columns:minmax(0,1fr) clamp(276px,46vw,350px);align-items:end;gap:12px;
+ }
+ #clubhouse .hero{margin:0}
+ #clubhouse h1{margin:10px 0 13px;font-size:clamp(46px,min(9vw,15.5vh),80px)}
+ #clubhouse .fixture,#clubhouse .matchline{flex-wrap:wrap;gap:3px 6px;word-break:keep-all}
+ #clubhouse .fixture{font-size:12px}
+ #clubhouse .matchline{font-size:14px}
+ #clubhouse .lineup{
+    display:grid;width:100%;max-width:none;padding:6px 12px 10px;gap:6px 8px;
+    grid-template-columns:minmax(0,1fr) auto;
+ }
+ #clubhouse .mode-pick{margin:0}
+ #clubhouse .lineup-top{grid-column:2;grid-row:2}
+ #clubhouse .lineup-top>span{display:none}
+ #clubhouse .playerline{grid-column:1;grid-row:2;margin:0;gap:7px}
+ #clubhouse .playerline>span{padding-right:7px;font-size:32px}
+ #clubhouse .playerline strong{font-size:15px}
+ #clubhouse .playerline small{font-size:11px;line-height:1.25}
+ #clubhouse .lineup :is(.entry,.desk-link,.roles,#modeHint){grid-column:1/-1;margin:0}
+ #clubhouse .entry button{padding:5px;font-size:14px}
+ #clubhouse #modeHint{font-size:12px;line-height:1.3}
+ #clubhouse #xrNote{display:none}
+ body[data-park-boot] #loadMsg{left:max(14px,env(safe-area-inset-left));top:59px;max-width:min(40vw,320px)}
+}
+@media(max-width:750px) and (min-width:520px) and (max-height:370px) and (orientation:landscape){
+ #clubhouse .lineup{gap:3px 5px;padding:3px 8px 8px}
+ #clubhouse .fixture .hairline,#clubhouse #timeOfDay{display:none}
+ #clubhouse .matchline{font-size:12px}
+ #clubhouse #modeHint{font-size:11.5px;text-wrap:balance}
+}
+@media(max-width:680px) and (min-height:561px) and (max-height:660px){
+ #clubhouse .hero h1{font-size:clamp(42px,7.8vh,55px);margin:7px 0}
+ #clubhouse .lineup{gap:5px;padding-block:8px}
+ #clubhouse #xrNote{display:none}
+}
+
+#trainingWheelAllocator .lw-dir:enabled:active{transform:translate(-50%,-50%);filter:brightness(1.15)}
+#trainingWheelAllocator .lw-arrow{font-weight:800;font-size:.74rem}
+#trainingWheelAllocator .lw-pick{font-size:.85rem;min-height:44px}
+#trainingWheelAllocator .lw-pick small{font-size:.74rem}
+#trainingWheelAllocator .lw-inspector h4{font-variant-numeric:tabular-nums}
+
+/* Show the entire 1280 × 854 frame. Keep navigation out of the artwork. */
+#careerDialog .pinup-modal-backdrop{background:rgba(4,16,18,.9);backdrop-filter:none;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#careerDialog .pinup-modal{width:min(1090px,100%);min-width:0;overscroll-behavior:contain;background:#102c2e;border:1px solid #42655f;border-radius:4px;box-shadow:none}
+#careerDialog .pinup-modal-head{align-items:center}
+#careerDialog .pinup-modal-close{min-width:44px;width:44px;height:44px;border:0;background:none;color:#fff8dd}
+#careerDialog .pinup-lightbox{grid-template-columns:minmax(0,1fr) clamp(226px,24vw,278px);gap:18px}
+#careerDialog .pinup-lightbox img{display:block;aspect-ratio:1280/854;object-fit:contain;border:0;border-radius:0;touch-action:pan-y pinch-zoom;user-select:none}
+#careerDialog .photo-condition{grid-template-columns:minmax(0,1fr)}
+#careerDialog .photo-condition .pinup-locked-stage{aspect-ratio:auto;min-height:180px;border:0;border-radius:0}
+#careerDialog .pinup-lightbox-info{display:flex;flex-direction:column;gap:16px;min-width:0;color:#c6dad4}
+#careerDialog .pinup-lightbox-info small{line-height:1.5;font-size:14px;word-break:keep-all}
+#careerDialog .pinup-lightbox-info .desk-actions{margin:0;display:grid;grid-template-columns:minmax(0,1fr)}
+#careerDialog .pinup-lightbox-info select{width:100%;margin:0;text-overflow:ellipsis}
+#careerDialog .pinup-lightbox-info button,#careerDialog .pinup-lightbox-info select{min-height:44px;padding:7px 9px;font-size:15px;line-height:1.3}
+#careerDialog .photo-steps{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+#careerDialog .photo-steps span{text-align:center;font-size:14px;font-weight:700;color:#ffda91;font-variant-numeric:tabular-nums}
+#careerDialog .photo-steps button{padding:5px;white-space:nowrap}
+#careerDialog .pinup-modal :focus-visible{outline:2px solid #ffe0a2;outline-offset:2px}
+@media(max-width:720px) and (orientation:portrait),(max-width:530px){
+  #careerDialog .pinup-lightbox{grid-template-columns:minmax(0,1fr);gap:12px}
+  #careerDialog .pinup-lightbox-info{gap:10px}
+  #careerDialog .pinup-lightbox-info .desk-actions{grid-template-columns:minmax(0,1fr) auto}
+  #careerDialog .pinup-lightbox-info .desk-actions button:only-child{grid-column:1/-1}
+  #careerDialog .pinup-lightbox-info select{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #careerDialog .pinup-modal-backdrop{padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}
+  #careerDialog .pinup-modal{width:min(100%,calc(150dvh + 185px));padding:8px 12px 10px}
+  #careerDialog .pinup-modal-head{margin-bottom:6px}
+  #careerDialog .pinup-lightbox{gap:10px}
+  #careerDialog .pinup-lightbox img{max-height:calc(100dvh - 88px);background:#081919}
+  #careerDialog .pinup-lightbox-info{gap:8px}
+  #careerDialog .pinup-lightbox-info .desk-actions{gap:6px}
+}

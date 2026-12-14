@@ -1,0 +1,11 @@
+The right-handed pitch in this game was retargeted from Baseball Pitch, subject 124, trial 01, captured at 120 Hz by the Carnegie Mellon University Graphics Lab.
+http://mocap.cs.cmu.edu/search.php?subjectnumber=124
+
+The catch-ball overhand throwing kinetic chain and catch-gather cushioning for Chatjip were retargeted from CMU Graphics Lab subject 124, trial 02 (baseball throw) and subject 143, trial 20 (catch and throw), captured at 120 Hz.
+http://mocap.cs.cmu.edu/search.php?subjectnumber=124
+http://mocap.cs.cmu.edu/search.php?subjectnumber=143
+
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+http://mocap.cs.cmu.edu/
+
+CMU permits use of its motions in commercial products and excludes direct resale of the data, including converted data. This game uses sampled marker directions and body rotations adapted to articulated baseball characters. Arm slots, hand gathers, pace, ground contacts and return steps are fitted to the game.

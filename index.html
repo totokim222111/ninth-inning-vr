@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko" data-career="baseball">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#102a30">
+<meta name="description" content="하버 필드에서 한 선수의 시즌을 플레이하는 1인칭 WebXR 야구 게임">
+<title>Ninth Inning · VR 야구</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="./assets/audio/hit.wav" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./locker.css">
+<link rel="stylesheet" href="./career.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body data-park-boot="start">
+<canvas id="field" aria-label="하버 필드 3D 야구장"></canvas>
+<section id="catchballHud" aria-label="지피짱과 캐치볼" hidden>
+ <header class="catchball-head">
+  <strong id="catchballProgress"></strong>
+  <button type="button" id="catchballExit">나가기</button>
+ </header>
+ <div class="catchball-caption">
+  <strong id="catchballStatus"></strong>
+  <progress id="catchballPower" max="1" value="0" aria-label="송구 강도" hidden></progress>
+  <p id="catchballLine" aria-live="polite"></p>
+  <p id="catchballSummary" hidden></p>
+ </div>
+</section>
+<div id="menuShade"></div>
+<header class="mast">
+  <div class="brand" aria-label="Ninth Inning VR Baseball"><span class="brand-mark" aria-hidden="true"><b>9</b></span><span class="wordmark">NINTH INNING</span><span class="brand-sub">VR BASEBALL</span></div>
+  <nav><button id="openingOpen" class="glass nav-button">시즌 안내</button><button id="recordOpen" class="glass nav-button">선수 수첩</button><button id="settingsOpen" class="glass nav-button"><i class="tune-icon" aria-hidden="true"></i>설정</button><button id="returnHome" class="glass nav-button play-only" aria-label="경기 나가기"><span>경기 </span>나가기</button></nav>
+</header>
+<main id="clubhouse" aria-label="경기 준비">
+ <div class="hero">
+   <div class="fixture"><span class="status-lamp"></span><span id="fixture">정규 시즌 1차전</span><span class="hairline"></span><span id="timeOfDay">주간 경기</span></div>
+   <h1><span id="stadiumHeroTop">HARBOR</span><br><em id="stadiumHeroBottom">FIELD</em></h1>
+   <div class="matchline"><span id="awayName">뉴욕 양키스</span><i>at</i><strong id="homeName">보스턴 레드삭스</strong></div>
+ </div>
+ <section class="lineup" aria-label="출전 설정">
+   <div class="mode-pick" role="group" aria-label="경기 방식"><button id="modeCareer" aria-pressed="true">선수 커리어</button><button id="modeSix" aria-pressed="false">6구 승부</button></div>
+   <div class="lineup-top"><span>출전 선수</span><button id="playerOpen" class="linkbutton">선수 편집</button></div>
+   <div class="playerline"><span id="jersey">17</span><div><strong id="playerLabel">한도윤</strong><small id="playerClub">보스턴 레드삭스</small></div></div>
+   <div class="roles" aria-label="플레이할 포지션"><button id="roleBat" aria-pressed="true">타자</button><button id="rolePitch" aria-pressed="false">투수</button></div>
+   <button id="careerDeskOpen" class="desk-link"><img id="deskCover" src="./assets/story/arrival.webp" alt=""><span><strong id="deskLabel">신인 선수 등록</strong><small id="deskSummary">나의 첫 프로 계약</small></span><i aria-hidden="true">›</i></button>
+   <p id="modeHint" hidden></p>
+   <div class="entry"><button id="enterVR" class="accent" disabled>VR로 입장</button><button id="enterScreen" disabled>화면으로 플레이</button></div>
+   <p id="xrNote">VR 연결 확인 중</p>
+ </section>
+</main>
+<div id="loadMsg" role="status">선수와 구장 불러오는 중</div>
+<section id="scorebug" class="play-only" aria-label="스코어보드">
+ <div class="bug-top"><span class="onair"></span> <span id="bugStadium">HARBOR FIELD</span> <span id="inning">1회 초</span></div>
+ <div class="bug-body"><div class="teamrows"><div><b id="awayCode">NYY</b><strong id="awayScore">0</strong></div><div><b id="homeCode">BOS</b><strong id="homeScore">0</strong></div></div>
+ <div class="baseblock"><div class="miniDiamond" aria-label="주자 없음" id="bases"><i></i><i></i><i></i></div><span aria-hidden="true">주자</span></div></div>
+ <div class="counts"><span>B <b id="balls"></b></span><span>S <b id="strikes"></b></span><span>O <b id="outs"></b></span></div>
+ <div id="roundScore" hidden><span id="roundPitch"></span><strong id="roundPoints"></strong><small id="roundStreak"></small></div>
+ <div id="duelPanel" hidden><button type="button" id="coursePad" aria-label="코스판에서 조준 위치 선택" title="누르거나 드래그로 조준, 방향키로 미세 조정"><canvas id="pitchMap" width="220" height="240" role="img" aria-label="포수 사인과 최근 세 공의 홈플레이트 위치"></canvas></button><div><b id="duelGoal"></b><small id="duelReview"></small></div></div>
+</section>
+<aside id="paSummaryBanner" class="play-only pa-banner" aria-live="polite" hidden></aside>
+<section id="metric" class="play-only"><div><span id="speedLabel">구속</span><strong id="speed">—</strong><i>km/h</i></div><p id="detail">첫 투구 대기</p></section>
+<div id="impactFlash" aria-hidden="true"></div>
+<div id="impactCallout" class="play-only" aria-live="polite" hidden><strong id="calloutTitle"></strong><small id="calloutSub"></small></div>
+<section id="matchBroadcast" class="match-broadcast" aria-live="polite" hidden>
+ <div id="broadcastCard" class="bc-card">
+  <div class="bc-head"><span id="bcSeries" class="bc-series"></span><span id="bcVenue" class="bc-venue"></span></div>
+  <div id="bcMatchup" class="bc-matchup">
+   <div id="bcAwaySide" class="bc-team bc-away"><div id="bcAwayCrest" class="bc-crest"></div><div class="bc-meta"><small id="bcAwayCode"></small><strong id="bcAwayName"></strong></div><span id="bcAwayScore" class="bc-score" hidden>0</span></div>
+   <div id="bcCenter" class="bc-center"><span id="bcCenterBadge" class="bc-vs">VS</span><em id="bcResultPill" class="bc-result-pill" hidden></em></div>
+   <div id="bcHomeSide" class="bc-team bc-home"><span id="bcHomeScore" class="bc-score" hidden>0</span><div class="bc-meta"><small id="bcHomeCode"></small><strong id="bcHomeName"></strong></div><div id="bcHomeCrest" class="bc-crest"></div></div>
+  </div>
+  <p id="bcQuote" class="bc-quote"></p>
+  <div id="bcFoot" class="bc-foot">
+   <span id="bcHint" class="bc-hint"></span>
+   <button id="bcSkip" type="button" class="bc-skip" hidden>건너뛰기</button>
+   <button id="bcAction" type="button" class="accent bc-action" hidden>구단 복귀</button>
+  </div>
+ </div>
+</section>
+<aside id="defenseFeed" aria-label="실시간 수비 화면" hidden><span></span></aside>
+<section id="events" aria-live="polite" class="play-only"><span id="phaseLabel"></span><strong id="call"></strong><small id="callDetail"></small><small id="inputTip" hidden></small></section>
+<div id="gameDock" class="play-only">
+ <div id="pickoffs" aria-label="주자 견제" hidden></div>
+ <div id="pitchTypes" aria-label="구종"></div>
+ <div id="pitchMeter" class="pitch-meter" aria-label="투구 파워" hidden><span id="pitchMeterLabel">투구 파워</span><div class="pitch-meter-track"><i id="pitchMeterFill"></i><em class="pitch-meter-sweet" aria-hidden="true"></em><em class="pitch-meter-over" aria-hidden="true"></em></div><b id="pitchMeterPct">0%</b></div>
+ <div id="controlRow"><button id="fastForwardBtn" class="ff-btn" type="button" aria-label="누르는 동안 5배속" hidden>5배속</button><button id="skipEventBtn" class="skip-btn" type="button" hidden>건너뛰기</button><button id="action" class="accent">스윙</button></div>
+</div>
+<dialog id="careerDialog" aria-labelledby="deskHeading">
+ <header class="desk-head"><div><small id="deskClub"></small><h2 id="deskHeading">선수 커리어</h2></div><button id="deskClose" class="close" aria-label="커리어 닫기">×</button></header>
+ <nav id="deskTabs" class="desk-tabs" aria-label="선수 커리어 메뉴"></nav>
+ <div id="deskBody" class="desk-body"></div><p id="deskNotice" role="status"></p>
+</dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+ <div class="sheet-head"><div><h2 id="settingsTitle">플레이 설정</h2></div><button class="close" aria-label="설정 닫기">×</button></div>
+ <div id="settingsTabs" class="tabs" aria-label="설정 범위"></div><div id="settingsContent" class="settings-content"></div>
+ <div class="sheet-foot"><button id="restore" class="linkbutton">기본값 복원…</button><a href="./assets/audio/CREDITS.txt" target="_blank" rel="noopener">음원 크레딧</a><button class="accent close-action">적용</button></div>
+</dialog>
+<dialog id="restoreDialog" aria-labelledby="restoreTitle" aria-describedby="restoreNote">
+ <h2 id="restoreTitle">설정을 초기화할까요?</h2>
+ <p id="restoreNote"></p>
+ <div class="restore-actions"><button id="restoreCancel" autofocus>취소</button><button id="restoreConfirm">초기화</button></div>
+</dialog>
+<dialog id="playerDialog" aria-labelledby="playerTitle">
+ <div class="sheet-head"><h2 id="playerTitle">선수 라커룸</h2><button class="close" aria-label="선수 라커룸 닫기">×</button></div>
+ <div class="select-row player-picks"><label>소속팀<select id="clubSelect"></select></label><label>선수<select id="playerSelect"></select></label></div>
+ <div class="hand-picks">
+  <fieldset id="throwHandGroup"><legend>투구 손</legend><label><input type="radio" name="throwHand" value="right"><span>우완</span></label><label><input type="radio" name="throwHand" value="left"><span>좌완</span></label></fieldset>
+  <fieldset id="batHandGroup"><legend>타석</legend><label><input type="radio" name="batHand" value="right"><span>우타</span></label><label><input type="radio" name="batHand" value="left"><span>좌타</span></label></fieldset>
+ </div>
+ <div class="locker-tabs" aria-label="선수 편집 항목"><button id="lookTab" aria-pressed="true">외형</button><button id="kitTab" aria-pressed="false">유니폼</button><button id="statsTab" aria-pressed="false">선수 기록</button></div>
+ <div class="locker-scroll">
+  <div id="lockerStudio" class="locker-studio">
+   <div class="look-stage">
+    <canvas id="lookCanvas" width="440" height="420" tabindex="0" aria-label="선수 3D 미리보기. 드래그하거나 좌우 방향키로 회전"></canvas>
+    <div id="lookLoading" role="status">선수 모델을 불러오는 중…</div>
+    <div class="look-cameras"><button id="portraitCamera" aria-pressed="true">얼굴</button><button id="fullCamera" aria-pressed="false">전신</button><button id="pitchPreview" aria-pressed="false">투구 보기</button><button id="wearCap" aria-pressed="false">모자</button></div>
+    <div class="look-orbit"><button id="rotateLeft" aria-label="선수 왼쪽으로 회전">‹</button><button id="rotateRight" aria-label="선수 오른쪽으로 회전">›</button></div>
+   </div>
+   <div class="look-choices" id="lookChoices"></div>
+  </div>
+  <div id="recordPanel" class="profile-body" hidden>
+   <div class="report-head"><span id="reportNo"></span><div><h3 id="reportName"></h3><p id="reportSeason"></p></div></div>
+   <div id="grades"></div><div id="careerStats"></div><p id="careerLast"></p>
+  </div>
+ </div>
+ <div class="sheet-foot"><span id="playerSaveNote">이 브라우저에 저장</span><button id="equip" class="accent">이 선수로 출전</button></div>
+</dialog>
+<dialog id="openingDialog" class="opening-dialog" aria-label="시즌 안내">
+ <div class="opening-top">
+  <span class="opening-brand">NINTH INNING · SEASON GUIDE</span>
+  <button id="openingSkip" type="button" class="linkbutton">닫기</button>
+ </div>
+ <div id="openingStage" class="opening-stage"></div>
+ <div class="opening-foot">
+  <div id="openingDots" class="opening-dots"></div>
+  <div class="opening-nav">
+   <button id="openingPrev" type="button">이전</button>
+   <button id="openingNext" type="button" class="accent">다음 장면</button>
+  </div>
+ </div>
+</dialog>
+<div id="notice" role="status"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
+
